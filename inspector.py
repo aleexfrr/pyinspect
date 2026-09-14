@@ -23,6 +23,9 @@ def inspect_project(project_path: Path) -> dict:
     classes = 0
     methods = 0
     functions = 0
+    class_names = []
+    method_names = []
+    function_names = []
     todos = []
 
     for item in project_path.rglob("*"):
@@ -42,10 +45,15 @@ def inspect_project(project_path: Path) -> dict:
                 if len(relative_path.parts) > 1:
                     project_modules.add(relative_path.parts[0])
 
-                file_classes, file_methods, file_functions = detect_symbols(item)
-                classes += file_classes
-                methods += file_methods
-                functions += file_functions
+                symbols = detect_symbols(item)
+
+                classes += symbols["classes"]
+                methods += symbols["methods"]
+                functions += symbols["functions"]
+
+                class_names.extend(symbols["class_names"])
+                method_names.extend(symbols["method_names"])
+                function_names.extend(symbols["function_names"])
 
                 (file_total_lines, file_code_lines, file_comments_lines, file_blank_lines) = analyze_lines(item)
                 python_lines += file_total_lines
@@ -83,5 +91,8 @@ def inspect_project(project_path: Path) -> dict:
         "classes": classes,
         "methods": methods,
         "functions": functions,
+        "class_names": sorted(class_names),
+        "method_names": sorted(method_names),
+        "function_names": sorted(function_names),
         "todos": todos
     }
