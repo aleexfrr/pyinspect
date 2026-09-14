@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environm*nts
+.venv/
+venv/
+
+# IDEs
+.vscode/
+*idea/
+
+# Distribution
+build/
+dist/*
+# Logs
+*.log
+
+# OS files
+Thumbs.d*
+.DS_Store
